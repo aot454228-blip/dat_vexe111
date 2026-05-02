@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch sử vé - VéXe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/history.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-commitment"><span>✓</span> Chắc chắn có chỗ</div>
+      <div class="topbar-commitment"><span>✓</span> Giá tốt nhất</div>
+      <div class="topbar-commitment"><span>✓</span> Đặt vé 2 phút</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-hotline">📞 0983879606</div>
+      <div class="topbar-auth">
+        <button class="btn-topbar" onclick="window.location.href='login.html'">Đăng nhập</button>
+        <button class="btn-topbar filled" onclick="window.location.href='register.html'">Đăng ký</button>
+      </div>
+      <div class="lang-select">🌐 VI ▾</div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">VX</div>
+      <div class="logo-text">Vé<span>Xe</span></div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="#">Giới thiệu</a>
+      <a href="history.html" class="active">Tra cứu vé</a>
+      <div class="nav-search-wrap">
+        <input type="text" placeholder="Tìm tuyến đường, nhà xe...">
+        <button class="nav-search-btn">⌕</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-inner">
+    <div class="page-hero-left">
+      <div class="page-hero-icon">🎫</div>
+      <div>
+        <h1 class="page-hero-title">Lịch sử đặt vé</h1>
+        <p class="page-hero-sub">Quản lý tất cả vé bạn đã mua trên VéXe</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="statTotal">24</div>
+        <div class="stat-label">Tổng chuyến</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num green" id="statUpcoming">3</div>
+        <div class="stat-label">Sắp đi</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num gold" id="statPoints">1.240</div>
+        <div class="stat-label">Điểm thưởng</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+
+  <!-- SEARCH & FILTER BAR -->
+  <div class="filter-bar">
+    <div class="search-input-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" placeholder="Tìm theo tuyến đường, nhà xe, mã vé..." id="searchInput" oninput="filterTickets()">
+    </div>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-status="all" onclick="switchTab(this)">
+        Tất cả <span class="tab-count" id="cnt-all">24</span>
+      </button>
+      <button class="filter-tab" data-status="upcoming" onclick="switchTab(this)">
+        Sắp đi <span class="tab-count green" id="cnt-upcoming">3</span>
+      </button>
+      <button class="filter-tab" data-status="completed" onclick="switchTab(this)">
+        Đã đi <span class="tab-count" id="cnt-completed">19</span>
+      </button>
+      <button class="filter-tab" data-status="cancelled" onclick="switchTab(this)">
+        Đã huỷ <span class="tab-count red" id="cnt-cancelled">2</span>
+      </button>
+    </div>
+
+    <div class="sort-select-wrap">
+      <select class="sort-select" onchange="sortTickets(this.value)">
+        <option value="newest">Mới nhất</option>
+        <option value="oldest">Cũ nhất</option>
+        <option value="price-high">Giá cao nhất</option>
+        <option value="price-low">Giá thấp nhất</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TICKET LIST -->
+  <div id="ticketList" class="ticket-list"></div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="empty-icon">🎫</div>
+    <div class="empty-title">Không tìm thấy vé nào</div>
+    <div class="empty-sub">Thử thay đổi bộ lọc hoặc từ khoá tìm kiếm</div>
+    <a href="index.html" class="btn-book-new">+ Đặt vé mới</a>
+  </div>
+
+</div>
+
+<!-- TICKET DETAIL DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer-panel" id="drawerPanel">
+  <div class="dr-header">
+    <div class="dr-toprow">
+      <div class="dr-title">Chi tiết vé</div>
+      <button class="dr-close" onclick="closeDrawer()">✕</button>
+    </div>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+</div>
+
+<script src="assets/js/pages/history.js"></script>
+</body>
+</html>
